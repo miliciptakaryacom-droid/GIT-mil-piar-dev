@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. PENGGUNA (INVESTOR, ADMIN, PETERNAK)
+// ==========================================
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  namaLengkap   String
+  noKtp         String?   @unique
+  noTelepon     String?
+  role          Role      @default(INVESTOR)
+  isVerified    Boolean   @default(false)
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relasi
+  portofolio    Portofolio[]
+}
+
+enum Role {
+  INVESTOR
+  ADMIN
+  PETERNAK
+}
+
+// ==========================================
+// 2. DATA SAPI (COW IDENTITY CARD)
+// ==========================================
+model Sapi {
+  id            String    @id @default(uuid())
+  kodeSapi      String    @unique // e.g., "FH-0312"
+  nama          String?   // e.g., "Melati"
+  tanggalLahir  DateTime?
+  statusKondisi StatusSapi @default(SEHAT)
+  healthScore   Int       @default(100) // 1-100
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relasi
+  produksiSusu  ProduksiSusu[]
+  portofolio    Portofolio[]
+}
+
+enum StatusSapi {
+  SEHAT
+  SAKIT
+  MONITORING
+  MATI
+}
+
+// ==========================================
+// 3. PRODUKSI SUSU (REAL-TIME DATA)
+// ==========================================
+model ProduksiSusu {
+  id            String    @id @default(uuid())
+  sapiId        String
+  tanggal       DateTime  @default(now())
+  jumlahLiter   Float     // e.g., 18.4
+  kualitas      GradeSusu @default(A)
+  
+  // Relasi
+  sapi          Sapi      @relation(fields: [sapiId], references: [id])
+
+  @@index([sapiId, tanggal])
+}
+
+enum GradeSusu {
+  A
+  B
+  C
+}
+
+// ==========================================
+// 4. INVESTASI & PORTOFOLIO (MUDHARABAH)
+// ==========================================
+model Portofolio {
+  id            String    @id @default(uuid())
+  userId        String
+  sapiId        String
+  tanggalAkad   DateTime  @default(now())
+  nilaiInvestasi Float    // e.g., 25000000
+  status        StatusAkad @default(AKTIF)
+
+  // Relasi
+  user          User      @relation(fields: [userId], references: [id])
+  sapi          Sapi      @relation(fields: [sapiId], references: [id])
+  bagiHasil     BagiHasil[]
+}
+
+enum StatusAkad {
+  AKTIF
+  SELESAI
+  DIBATALKAN
+}
+
+// ==========================================
+// 5. BAGI HASIL BULANAN
+// ==========================================
+model BagiHasil {
+  id            String    @id @default(uuid())
+  portofolioId  String
+  bulanTahun    DateTime  // e.g., 2026-05-01
+  totalLiter    Float     // Total susu bulan itu dari sapi tsb
+  pendapatanKotor Float
+  nisbahInvestor Float    // 62%
+  nisbahPengelola Float   // 38%
+  nominalDibayar Float    // Yang masuk rekening investor
+  statusTransfer Boolean  @default(false)
+
+  // Relasi
+  portofolio    Portofolio @relation(fields: [portofolioId], references: [id])
+}

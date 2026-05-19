@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piaraa.id — Redesign Master Plan & Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --ivory: #FDFAF5;
+    --forest: #2D4A2D;
+    --forest-mid: #3D6B3D;
+    --forest-light: #5A8F5A;
+    --meadow: #7CB87C;
+    --gold: #C8A84B;
+    --gold-light: #E8C96A;
+    --earth: #8B5E3C;
+    --slate: #4A5568;
+    --ink: #1A1A1A;
+    --white: #FFFFFF;
+    --border: rgba(45,74,45,0.15);
+    --shadow: 0 8px 40px rgba(45,74,45,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  .doc-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--forest);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+  }
+  .doc-nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 1.2rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .doc-nav a:hover { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--forest);
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(92,143,92,0.25) 0%, transparent 70%);
+  }
+  .cover-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 1.5rem;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .cover h1 span { color: var(--gold-light); }
+  .cover-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  .cover-meta {
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em;
+  }
+  .cover-scroll {
+    position: absolute; bottom: 2rem;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    animation: float 2s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  .section-full {
+    padding: 3rem 1.5rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    margin-bottom: 0.75rem;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--slate);
+    max-width: 680px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── STATUS BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-red { background: #FEE2E2; color: #B91C1C; }
+  .badge-yellow { background: #FEF3C7; color: #92400E; }
+  .badge-green { background: #DCFCE7; color: #166534; }
+  .badge-blue { background: #DBEAFE; color: #1E40AF; }
+
+  /* ── AUDIT GRID ── */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .audit-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+  }
+  .audit-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .audit-card p {
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+  .audit-card .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.4rem;
+  }
+  .dot-red { background: #EF4444; }
+  .dot-yellow { background: #F59E0B; }
+  .dot-green { background: #22C55E; }
+
+  /* ── COMPETITOR TABLE ── */
+  .comp-table { width: 100%; border-collapse: collapse; }
+  .comp-table th {
+    background: var(--forest);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.9rem 1rem;
+    text-align: left;
+  }
+  .comp-table th:first-child { border-radius: 8px 0 0 0; }
+  .comp-table th:last-child { border-radius: 0 8px 0 0; }
+  .comp-table td {
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    color: var(--slate);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .comp-table tr:nth-child(even) td { background: rgba(245,243,236,0.5); }
+  .comp-table td strong { color: var(--ink); }
+  .comp-table td .score {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    color: var(--forest-mid);
+    font-size: 0.9rem;
+  }
+
+  /* ── GAP TABLE ── */
+  .gap-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .gap-table th {
+    background: var(--earth);
+    color: var(--white);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.8rem 1rem;
+    text-align: left;
+  }
+  .gap-table th:first-child { border-radius: 8px 0 0 0; }
+  .gap-table th:last-child { border-radius: 0 8px 0 0; }
+  .gap-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .gap-table tr:nth-child(even) td { background: rgba(248,244,240,0.6); }
+  .check { color: #22C55E; font-size: 1rem; }
+  .cross { color: #EF4444; font-size: 1rem; }
+  .half { color: #F59E0B; font-size: 0.9rem; }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    border-left: 4px solid var(--gold);
+    background: rgba(200,168,75,0.07);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 2rem 0;
+  }
+  .info-box p {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+  .info-box strong { color: var(--ink); }
+
+  /* ── PILLAR CARDS ── */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .pillar-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--forest), var(--meadow));
+  }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(45,74,45,0.08);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .pillar-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+  }
+  .pillar-card p {
+    font-size: 0.83rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+  .pillar-card ul {
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+  .pillar-card ul li {
+    font-size: 0.8rem;
+    color: var(--slate);
+    padding: 0.2rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .pillar-card ul li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--forest-light);
+    font-size: 0.75rem;
+  }
+
+  /* ── TECH STACK ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .stack-card {
+    background: var(--forest);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    color: var(--white);
+  }
+  .stack-card .layer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--meadow);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .stack-card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .stack-card p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* ── UX FLOW ── */
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    margin-top: 2rem;
+  }
+  .flow-step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 24px; top: 48px;
+    width: 2px; height: calc(100% + 0px);
+    background: linear-gradient(to bottom, var(--forest-light), transparent);
+  }
+  .flow-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .flow-content {
+    flex: 1;
+    padding: 0.5rem 0 2.5rem;
+  }
+  .flow-content h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .flow-content p {
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ── KPI STRIP ── */
+  .kpi-strip {
+    background: var(--forest);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .kpi-item { text-align: center; }
+  .kpi-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .kpi-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ── PROTOTYPE SECTION ── */
+  .proto-bg {
+    background: #1A1A1A;
+    padding: 3rem 1rem;
+  }
+  .proto-browser {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+  }
+  .browser-bar {
+    background: #2A2A2A;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .browser-dots { display: flex; gap: 0.4rem; }
+  .browser-dots span {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #28CA40; }
+  .browser-url {
+    flex: 1;
+    background: #3A3A3A;
+    border-radius: 6px;
+    padding: 0.3rem 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    margin: 0 1rem;
+  }
+
+  /* ── WEBSITE PROTOTYPE ── */
+  .site-nav {
+    background: var(--forest);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .site-logo span { color: var(--gold-light); }
+  .site-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .site-nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .site-nav-links a:hover { color: var(--gold-light); }
+  .site-cta-btn {
+    background: var(--gold);
+    color: var(--forest);
+    border: none;
+    padding: 0.55rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+
+  /* Hero */
+  .site-hero {
+    background: linear-gradient(135deg, #1A3020 0%, #2D4A2D 50%, #1F3A1F 100%);
+    padding: 4rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    min-height: auto;
+  }
+  .site-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(124,184,124,0.15) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2345814590' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold-light);
+  }
+  .site-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .site-hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+    position: relative;
+  }
+  .site-hero p {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none; cursor: pointer;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .hero-right {
+    position: relative; z-index: 1;
+    display: none; flex-direction: column; gap: 0.75rem;
+  }
+
+  /* Dashboard Card Preview */
+  .dash-preview {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .dash-preview-title {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.75rem;
+  }
+  .dash-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .dash-stat { text-align: center; }
+  .dash-stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .dash-stat-lbl {
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+  .dash-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+
+  .mini-chart {
+    display: flex; align-items: flex-end; gap: 3px; height: 36px;
+  }
+  .bar { background: var(--meadow); border-radius: 2px 2px 0 0; opacity: 0.6; }
+
+  /* Trust strip */
+  .trust-strip {
+    background: var(--cream);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .trust-icon { font-size: 1rem; }
+
+  /* Value props */
+  .value-grid {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .val-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .val-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .val-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+  .val-card p {
+    font-size: 0.78rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* How it works */
+  .hiw-section {
+    background: var(--forest);
+    padding: 3rem 2.5rem;
+  }
+  .hiw-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--meadow);
+    margin-bottom: 0.5rem;
+  }
+  .hiw-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .hiw-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .hiw-step {
+    position: relative;
+  }
+  .hiw-step:not(:last-child)::after {
+    content: '↓';
+    position: absolute; left: 16px; bottom: -24px;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    z-index: 1;
+  }
+  .hiw-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .hiw-step h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .hiw-step p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+  }
+
+  /* Live dashboard section */
+  .live-dash {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+  }
+  .live-dash-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    margin-bottom: 0.5rem;
+  }
+  .live-dash-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+  .live-dash-sub {
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-bottom: 2rem;
+  }
+  .dashboard-ui {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .dash-header {
+    background: var(--forest);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-header-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .live-dot {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--meadow);
+  }
+  .live-dot::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--meadow);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .dash-body {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .dash-metric {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .dash-metric-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .dash-metric-val.up { color: #16A34A; }
+  .dash-metric-val.gold { color: var(--gold); }
+  .dash-metric-lbl {
+    font-size: 0.66rem;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .dash-chart-row {
+    padding: 0 1.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .dash-chart-box {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .dash-chart-box h5 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.75rem;
+  }
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 4px; height: 60px;
+  }
+  .bar-chart .b {
+    flex: 1;
+    background: linear-gradient(to top, var(--forest), var(--meadow));
+    border-radius: 3px 3px 0 0;
+    opacity: 0.7;
+  }
+  .health-list { list-style: none; }
+  .health-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--slate);
+    padding: 0.25rem 0;
+  }
+  .health-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .syariah-strip {
+    background: linear-gradient(135deg, var(--gold), #B8943B);
+    padding: 1.25rem 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .syariah-icon { font-size: 1.5rem; }
+  .syariah-text h4 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.2rem;
+  }
+  .syariah-text p {
+    font-size: 0.75rem;
+    color: rgba(45,74,45,0.75);
+    line-height: 1.5;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .rm-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .rm-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    margin-bottom: 0.5rem;
+  }
+  .rm-card h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  .rm-duration {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .rm-card ul {
+    list-style: none;
+  }
+  .rm-card ul li {
+    font-size: 0.77rem;
+    color: var(--slate);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.45;
+  }
+  .rm-card ul li::before {
+    content: '·';
+    position: absolute; left: 0;
+    color: var(--forest-light);
+    font-weight: 700;
+  }
+
+  /* USP highlight */
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .usp-card {
+    background: linear-gradient(135deg, var(--forest) 0%, #3D6B3D 100%);
+    border-radius: 14px;
+    padding: 1.75rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .usp-card::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .usp-card .usp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .usp-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .usp-card p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+  .usp-card .novel-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(200,168,75,0.2);
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 4px;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  /* footer of doc */
+  .doc-footer {
+    background: var(--forest);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .doc-footer p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+  }
+  .doc-footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── RESPONSIVE (MOBILE FIRST) ── */
+  @media (min-width: 640px) {
+    .hiw-steps { grid-template-columns: repeat(2, 1fr); }
+    .dash-body { grid-template-columns: repeat(2, 1fr); }
+    .site-nav { flex-direction: row; justify-content: space-between; padding: 1rem 2.5rem; }
+    .hiw-step:not(:last-child)::after { content: ''; } /* Hide arrow on 2-col */
+  }
+  @media (min-width: 1024px) {
+    .section, .section-full { padding: 5rem 2rem; }
+    .proto-bg { padding: 5rem 2rem; }
+    .site-hero { padding: 5rem 2.5rem 4rem; grid-template-columns: 1fr 1fr; min-height: 480px; }
+    .hero-right { display: flex; }
+    .value-grid { grid-template-columns: repeat(3, 1fr); }
+    .hiw-steps { grid-template-columns: repeat(4, 1fr); }
+    .hiw-step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 16px; left: auto; bottom: auto; }
+    .dash-body { grid-template-columns: repeat(4, 1fr); }
+    .dash-chart-row { grid-template-columns: 2fr 1fr; }
+  }
+
+  /* ── TABLE RESPONSIVE ── */
+  .table-scroll-wrapper {
+    position: relative;
+  }
+  .table-scroll-wrapper .scroll-inner {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll-wrapper .swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    color: var(--slate);
+    background: rgba(45,74,45,0.06);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    margin-bottom: 0.75rem;
+    animation: swipeSlide 2s ease-in-out infinite;
+  }
+  .swipe-hint .swipe-icon {
+    font-size: 1.1rem;
+    display: inline-block;
+  }
+  @keyframes swipeSlide {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
+  @media (min-width: 1024px) {
+    .table-scroll-wrapper .swipe-hint { display: none; }
+  }
+  .comp-table td, .gap-table td {
+    min-width: 150px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    @page { margin: 1cm; size: auto; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      overflow: visible !important;
+      word-wrap: break-word !important;
+      overflow-wrap: break-word !important;
+    }
+
+    /* Hide elements that shouldn't be printed */
+    .doc-nav, .cover-scroll, .site-cta-btn, .hero-btns, .proto-browser .browser-bar, .swipe-hint {
+      display: none !important;
+    }
+
+    /* Adjust main containers for print (remove full heights) */
+    .cover { padding: 3rem 0 !important; min-height: 0 !important; }
+    .site-hero { padding: 3rem 2rem !important; min-height: 0 !important; }
+
+    /* Force grids for print so it looks like desktop layout */
+    .audit-grid, .pillar-grid, .usp-grid, .roadmap-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 1.5rem !important;
+    }
+    .value-grid, .stack-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 1.5rem !important;
+    }
+    .hiw-steps, .dash-body {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 1rem !important;
+    }
+    .site-hero {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 2rem !important;
+    }
+    .hero-right {
+      display: flex !important;
+    }
+
+    .hiw-step:not(:last-child)::after {
+      content: '→' !important;
+      position: absolute !important; right: -12px !important; top: 16px !important; left: auto !important; bottom: auto !important;
+    }
+
+    /* Prevent awkward pagination cuts */
+    .audit-card, .pillar-card, .rm-card, .usp-card, .stack-card, .val-card, .dash-preview, .dashboard-ui, .flow-step {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Keep tables safe on print */
+    .comp-table, .gap-table {
+      display: table !important;
+      width: 100% !important;
+      white-space: normal !important;
+    }
+    .comp-table tr, .gap-table tr {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    
+    h2, h3, h4, h5 { page-break-after: avoid; break-after: avoid; }
+    img, svg { page-break-inside: avoid; break-inside: avoid; }
+    
+    /* Memaksa setiap section (bab) untuk mulai di halaman baru */
+    section {
+      page-break-before: always;
+      break-before: page;
+    }
+    /* Sembunyikan garis pembatas karena setiap section sudah beda halaman */
+    .divider {
+      display: none !important;
+    }
+  }
+
+  /* Section backgrounds alternating */
+  .bg-white { background: var(--white); }
+  .bg-cream { background: var(--cream); }
+  .bg-forest { background: var(--forest); }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="doc-nav">
+  <a href="#audit">① Audit Saat Ini</a>
+  <a href="#kompetitor-lokal">② Kompetitor Lokal</a>
+  <a href="#kompetitor-intl">③ Kompetitor Internasional</a>
+  <a href="#gap">④ Gap Analysis</a>
+  <a href="#usp">⑤ USP Baru</a>
+  <a href="#framework">⑥ Framework & Tech</a>
+  <a href="#ux">⑦ UX Architecture</a>
+  <a href="#prototype">⑧ Prototype</a>
+  <a href="#roadmap">⑨ Roadmap</a>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-tag">Master Redesign Document — Piaraa.id — Mei 2026</p>
+  <h1>Piaraa.<span>id</span><br>Redesign</h1>
+  <p class="cover-sub">Analisis kompetitor terverifikasi, gap analysis, USP baru, arsitektur UX, tech stack, dan prototype website baru untuk platform perawatan sapi perah syariah berbasis Yogyakarta.</p>
+  <div class="cover-meta">
+    <span>PT Pahlawan Pangan Indonesia</span>
+    <span>Sleman, DIY</span>
+    <span>Fokus: Sapi Perah Friesian Holstein</span>
+    <span>Basis: Syariah</span>
+    <span>Platform: Investasi + Manajemen</span>
+  </div>
+  <p class="cover-scroll">↓ scroll untuk membaca</p>
+</div>
+
+<!-- ① AUDIT -->
+<section id="audit">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 01 — Kondisi Website Saat Ini</p>
+    <h2 class="section-title">Audit Website Piaraa.id</h2>
+    <p class="section-intro">Website piaraa.id saat ini dibangun menggunakan Wix.com (template builder), bukan platform custom. Berdasarkan inspeksi langsung pada Mei 2026, berikut temuan terverifikasi:</p>
+
+    <div class="info-box">
+      <p><strong>Sumber Terverifikasi:</strong> Hasil fetch langsung dari piaraa.id (Mei 2026). Meta generator: "Wix.com Website Builder". Kontak: PT Pahlawan Pangan Indonesia, Jl Lempongsari C.18 A Ngaglik, Sleman, Yogyakarta. Instagram: @piaraa.id. WhatsApp: +6285148369696. Email: andromeda@piaraa.id. Tagline: "Raising cattle without hassle". Facebook/Twitter/LinkedIn mengarah ke akun default Wix — bukan akun Piaraa.id.</p>
+    </div>
+
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Platform: Wix Template</h4>
+        <p>Website dibangun di atas Wix template generik. Tidak ada custom codebase. Hal ini membatasi fleksibilitas, kecepatan loading, SEO, dan kapabilitas fitur advanced seperti dashboard investor real-time.</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Konten Minimalis Ekstrem</h4>
+        <p>Seluruh website hanya memiliki 3 bagian konten: hero, 2 paragraf deskripsi, dan halaman kontak. Tidak ada halaman produk, tidak ada halaman tentang prinsip syariah, tidak ada blog.</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Bahasa: English (Target Pasar Indonesia)</h4>
+        <p>Seluruh konten website dalam bahasa Inggris, padahal target pasar utama adalah peternak dan investor Indonesia. Tidak ada versi Bahasa Indonesia.</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Tidak Ada Dashboard Investor</h4>
+        <p>Tidak ada portal investor, tidak ada progress report online, tidak ada fitur monitoring sapi real-time yang bisa diakses oleh investor/mitra.</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Social Media Tidak Terkoneksi</h4>
+        <p>Link Facebook, Twitter, dan LinkedIn di footer mengarah ke akun Wix.com default, BUKAN akun Piaraa.id. Hanya Instagram yang terhubung (@piaraa.id).</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-red"></span>Tidak Ada Transparansi Syariah</h4>
+        <p>Website mengklaim berbasis syariah namun tidak ada penjelasan akad yang digunakan (mudharabah/musyarakah), tidak ada Dewan Pengawas Syariah, tidak ada sertifikasi.</p>
+        <br><span class="badge badge-red">Critical Issue</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-yellow"></span>Tombol CTA Tidak Fungsional</h4>
+        <p>"Try Our Application" mengarah ke template Wix (wix.com/templateslp/links), bukan ke aplikasi Piaraa. Calon investor tidak punya jalur konversi yang jelas.</p>
+        <br><span class="badge badge-yellow">High Priority</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-yellow"></span>Tidak Ada Trust Indicators</h4>
+        <p>Tidak ada testimoni, tidak ada angka portofolio (jumlah sapi, jumlah investor, total produksi susu), tidak ada media coverage, tidak ada sertifikasi halal.</p>
+        <br><span class="badge badge-yellow">High Priority</span>
+      </div>
+      <div class="audit-card">
+        <h4><span class="status-dot dot-yellow"></span>SEO Sangat Lemah</h4>
+        <p>Title tag generik ("Mysitesapiperah"). Meta description berulang. Tidak ada structured data. Tidak ada konten blog. Peringkat organik tidak kompetitif.</p>
+        <br><span class="badge badge-yellow">High Priority</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② KOMPETITOR LOKAL -->
+<section id="kompetitor-lokal" class="bg-cream">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 02 — Kompetitor Lokal (Terverifikasi)</p>
+    <h2 class="section-title">5 Kompetitor Lokal Indonesia</h2>
+    <p class="section-intro">Berikut adalah kompetitor lokal yang terverifikasi dari sumber terpercaya, dengan fokus pada kategori yang sama: platform digital peternakan sapi perah, investasi ternak, dan manajemen dairy farm di Indonesia.</p>
+
+    <div class="info-box">
+      <p><strong>Catatan Metodologi:</strong> Semua data kompetitor di bawah diambil dari website resmi masing-masing dan sumber media terpercaya yang dapat diverifikasi (Bisnis.com, SWA, iNews, artikel berita 2022–2026). Tidak ada data yang diasumsikan.</p>
+    </div>
+
+    <div class="table-scroll-wrapper">
+      <div class="swipe-hint"><span class="swipe-icon">👆</span> Geser tabel ke kiri untuk melihat selengkapnya →</div>
+      <div class="scroll-inner">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Kompetitor</th>
+          <th>Platform / URL</th>
+          <th>Model Bisnis</th>
+          <th>Keunggulan Website</th>
+          <th>Kelemahan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PT Greenfields Indonesia</strong><br><span style="font-size:0.72rem;color:#6B7280">Berdiri 1997, Malang & Blitar, Jatim</span></td>
+          <td><a href="https://greenfieldsdairy.com" style="color:var(--forest-mid);font-size:0.8rem">greenfieldsdairy.com</a></td>
+          <td>Integrated dairy farm (farm + processing + distribution). 19.000+ ekor Holstein & Jersey. Produksi 97.000 ton/tahun = 10% produksi nasional.</td>
+          <td>Website profesional bilingual (ID/EN). Ada halaman "Our Farm", sustainability content, partnership program (KSG), milestone timeline, dan product catalog.</td>
+          <td>Tidak ada investor portal. Tidak ada real-time data. Fokus B2C (produk susu), bukan platform manajemen ternak. Tidak ada fitur syariah.</td>
+        </tr>
+        <tr>
+          <td><strong>PT Global Dairi Alami / PT Global Dairi Bersama</strong><br><span style="font-size:0.72rem;color:#6B7280">Djarum Group / Savoria — Brebes, Jateng (2026)</span></td>
+          <td>Belum ada website khusus publik (data dari Bisnis.com, 12–13 Mei 2026)</td>
+          <td>Mega-farm terintegrasi farm-to-factory. Target 36.000 ekor sapi perah. Integrasi dengan FMCG Djarum (Savoria Group). Zero-waste system + biogas.</td>
+          <td>Skala besar, dukungan grup konglomerat, integrasi distribusi nasional sudah ada, government backing (Kementan).</td>
+          <td>Belum ada website publik yang beroperasi. Fokus B2B / corporate. Bukan platform investasi ritel. Tidak syariah.</td>
+        </tr>
+        <tr>
+          <td><strong>Goopo.id</strong><br><span style="font-size:0.72rem;color:#6B7280">Bandung-based, Est. ~2019</span></td>
+          <td><a href="https://goopo.id" style="color:var(--forest-mid);font-size:0.8rem">goopo.id</a></td>
+          <td>Platform titip ternak digital (sapi potong + domba). App-based monitoring real-time. Insurance terintegrasi. Transaksi >Rp5M (2022). ~5 lokasi kandang.</td>
+          <td>Aplikasi mobile sudah live. Dashboard real-time (pakan, vaksin, suhu, lokasi GPS kandang). Dokumen digital (kontrak, sertifikat). Asuransi hewan. Paket mulai dari investasi domba (Rp1,8jt).</td>
+          <td>Fokus sapi potong (bukan sapi perah/dairy). Tidak ada prinsip syariah. Website desain cukup umum. Tidak ada konten edukatif tentang dairy.</td>
+        </tr>
+        <tr>
+          <td><strong>nusaQu.id</strong><br><span style="font-size:0.72rem;color:#6B7280">Platform investasi ternak online</span></td>
+          <td><a href="https://nusaqu.id" style="color:var(--forest-mid);font-size:0.8rem">nusaqu.id</a></td>
+          <td>Kemitraan investasi ternak (sapi, domba). Sistem slot, laporan bulanan berat badan, bagi hasil. Asuransi gotong royong. 500+ reseller. Minimal investasi 1 ekor (Rp15jt sapi / Rp2jt domba).</td>
+          <td>Transparansi laporan timbangan bulanan. Investor bisa kunjungi kandang. Kontrak digital. 3 tahun pengalaman. 1.000 ekor qurban/tahun.</td>
+          <td>Tidak ada aplikasi mobile yang menonjol. Tidak ada real-time monitoring. Fokus sapi potong + qurban. Tidak ada dairy/susu. Tidak ada syariah formal.</td>
+        </tr>
+        <tr>
+          <td><strong>COWIN.id</strong><br><span style="font-size:0.72rem;color:#6B7280">Platform investasi pertanian & peternakan</span></td>
+          <td><a href="https://cowin.id" style="color:var(--forest-mid);font-size:0.8rem">cowin.id</a></td>
+          <td>Investasi pertanian & peternakan online dengan konsep patungan (slot terjangkau). Penggemukan sapi. Risk terukur. Peternak berpengalaman sebagai operator.</td>
+          <td>Konsep patungan sangat terjangkau (entry barrier rendah). Transparan menggunakan perhitungan komputer. Progress penggemukan bisa dipantau.</td>
+          <td>Tidak ada fokus khusus sapi perah. Tidak ada dairy management. Tidak ada prinsip syariah. UI/UX website sederhana. Tidak ada app.</td>
+        </tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ KOMPETITOR INTERNASIONAL -->
+<section id="kompetitor-intl">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 03 — Kompetitor Internasional (Terverifikasi)</p>
+    <h2 class="section-title">5 Kompetitor Internasional</h2>
+    <p class="section-intro">Kompetitor internasional ini berfokus pada platform manajemen sapi perah / dairy farm management yang relevan dengan posisi teknologi Piaraa.id. Data dari website resmi dan kajian independen 2026.</p>
+
+    <div class="table-scroll-wrapper">
+      <div class="swipe-hint"><span class="swipe-icon">👆</span> Geser tabel ke kiri untuk melihat selengkapnya →</div>
+      <div class="scroll-inner">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Kompetitor</th>
+          <th>Negara / URL</th>
+          <th>Fokus Produk</th>
+          <th>Keunggulan</th>
+          <th>Relevansi untuk Piaraa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Afimilk</strong><br><span style="font-size:0.72rem;color:#6B7280">Ranked #1 Dairy Herd Mgmt Software 2026</span></td>
+          <td>Israel<br><a href="https://afimilk.com" style="color:var(--forest-mid);font-size:0.8rem">afimilk.com</a></td>
+          <td>IoT sensor (AfiCollar, AfiMilk meter) + AfiFarm software. Real-time monitoring: kesehatan, fertilitas, produksi susu per sapi. AI predictive analytics.</td>
+          <td>Integrasi hardware-software terlengkap. AI health prediction. Dashboard real-time per individu sapi. Mobile app. Harga: ~$50–100/sapi/tahun + hardware.</td>
+          <td>Sangat relevan sebagai benchmark fitur: real-time cow monitoring, health score, milk production tracking. Namun terlalu enterprise (B2B besar), tidak ada investor portal, tidak ada syariah.</td>
+        </tr>
+        <tr>
+          <td><strong>VAS / DairyComp 305</strong><br><span style="font-size:0.72rem;color:#6B7280">World's largest trusted herd mgmt software</span></td>
+          <td>USA<br><a href="https://vas.com" style="color:var(--forest-mid);font-size:0.8rem">vas.com</a></td>
+          <td>Software manajemen kawanan sapi (herd management). Tracking: produksi susu, reproduksi, kesehatan, genetika, pemberian pakan. Mobile access. FeedComp terintegrasi.</td>
+          <td>PC + cloud hybrid. Laporan sangat detail. Skalabel (small to large herd). Dukungan veterinarian/nutritionist. Trusted oleh ribuan farm global.</td>
+          <td>Benchmark untuk: laporan produksi susu, tracking kesehatan, manajemen pakan. Tidak ada komponen investasi/investor. Tidak cocok untuk pasar retail Indonesia. Tidak ada syariah.</td>
+        </tr>
+        <tr>
+          <td><strong>Lely Horizon</strong><br><span style="font-size:0.72rem;color:#6B7280">Connected to robotic milking</span></td>
+          <td>Netherlands<br><a href="https://lely.com" style="color:var(--forest-mid);font-size:0.8rem">lely.com</a></td>
+          <td>Farm management software untuk farm yang menggunakan Lely robotic milking (Astronaut A5). Cloud-based. Real-time cow performance, health, fertility. Package Control & Advance.</td>
+          <td>Otomatisasi penuh pemerahan susu. Data cow welfare real-time 24/7. AI Vision (kamera + LED). Lely Hub data safety. €6–12/sapi/tahun (bundled dengan hardware).</td>
+          <td>Benchmark untuk: otomasi peternakan, data kesejahteraan hewan, visualisasi real-time. Namun terlalu hardware-dependent dan mahal untuk peternak rakyat Indonesia.</td>
+        </tr>
+        <tr>
+          <td><strong>DeLaval DelPro</strong><br><span style="font-size:0.72rem;color:#6B7280">Parlor automation + herd analytics</span></td>
+          <td>Sweden<br><a href="https://delaval.com" style="color:var(--forest-mid);font-size:0.8rem">delaval.com</a></td>
+          <td>Farm management software yang mengintegrasikan data milking parlor dengan herd performance analytics. Fokus pada efisiensi operasional harian.</td>
+          <td>Data pemerahan terintegrasi otomatis. Alert kesehatan hewan. Laporan performa detail. Distribusi global (termasuk Asia Tenggara).</td>
+          <td>Benchmark untuk: efisiensi operasional, alert system. Masuk Indonesia sebagai B2B ke farm besar, bukan platform investor retail. Tidak ada syariah.</td>
+        </tr>
+        <tr>
+          <td><strong>GEA DairyPlan C21</strong><br><span style="font-size:0.72rem;color:#6B7280">Modular dairy management</span></td>
+          <td>Germany<br><a href="https://gea.com" style="color:var(--forest-mid);font-size:0.8rem">gea.com</a></td>
+          <td>Platform modular untuk herd control, reporting, automation, dan decision support. Terintegrasi dengan milking robot, feeding system, dan monitoring.</td>
+          <td>Modular (bisa pilih modul). Integrasi penuh dengan hardware GEA. Cocok untuk farm skala menengah–besar. Dukungan teknis global.</td>
+          <td>Benchmark untuk: modular platform design, decision support. Tidak ada komponen investasi ritel. Enterprise pricing, tidak terjangkau untuk peternak kecil Indonesia.</td>
+        </tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ GAP ANALYSIS -->
+<section id="gap" class="bg-cream">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 04 — Gap Analysis (Apa yang Tidak Ada)</p>
+    <h2 class="section-title">Matrix Fitur: Piaraa.id vs Semua Kompetitor</h2>
+    <p class="section-intro">Analisis ini menunjukkan fitur kritis yang ada di kompetitor namun belum ada di Piaraa.id, sekaligus mengidentifikasi "white space" — fitur yang tidak dimiliki siapapun.</p>
+
+    <div class="table-scroll-wrapper">
+      <div class="swipe-hint"><span class="swipe-icon">👆</span> Geser tabel ke kiri untuk melihat selengkapnya →</div>
+      <div class="scroll-inner">
+    <table class="gap-table">
+      <thead>
+        <tr>
+          <th>Fitur / Kapabilitas</th>
+          <th>Piaraa.id</th>
+          <th>Greenfields</th>
+          <th>Goopo.id</th>
+          <th>nusaQu</th>
+          <th>Afimilk</th>
+          <th>DairyComp</th>
+          <th>Lely</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Investor Dashboard Real-Time</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="half">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Monitoring Produksi Susu Per Sapi</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Prinsip Syariah Tertera (Akad, DPS)</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Transparansi Bagi Hasil (Mudharabah)</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="half">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Milk-to-Investment Tracking (susu→yield)</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>ROI Calculator Interaktif</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Health Score AI per Sapi</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="half">~</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Konten Edukasi Dairy (Blog/Hub)</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Sustainability / Carbon Tracker</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="half">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="half">~</span></td>
+        </tr>
+        <tr>
+          <td><strong>Farmer-Investor Story Connect</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="half">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Mobile App (iOS/Android)</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Asuransi Ternak Terintegrasi</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td><strong>Bahasa Indonesia Full</strong></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:2rem">
+      <p><strong>Kesimpulan Gap Analysis:</strong> Piaraa.id memiliki <strong>0 dari 13 fitur kritis</strong> yang ada di kompetitor. Tiga area yang merupakan "white space" murni (tidak dimiliki siapapun): (1) Milk-to-Investment Tracking real-time, (2) ROI Calculator interaktif berbasis yield susu harian, dan (3) Syariah compliance dengan transparansi penuh akad + DPS. Ini adalah peluang diferensiasi terbesar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ USP BARU -->
+<section id="usp">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 05 — Pengembangan USP (Bukan Meniru)</p>
+    <h2 class="section-title">7 USP Baru untuk Piaraa.id</h2>
+    <p class="section-intro">Berikut adalah pengembangan fitur orisinal yang tidak dimiliki kompetitor manapun — bukan hasil meniru, melainkan inovasi berdasarkan gap yang ditemukan dan konteks unik Piaraa sebagai platform sapi perah syariah Indonesia.</p>
+
+    <div class="usp-grid">
+      <div class="usp-card">
+        <p class="usp-tag">USP #1 — Eksklusif Piaraa</p>
+        <h3>🥛 Milk-to-Yield Dashboard</h3>
+        <p>Investor melihat secara real-time: "Sapi Anda (ID: FH-0312) hari ini menghasilkan 18,4 liter susu → setara Rp 92.000 pendapatan kotor." Tidak ada platform manapun yang menghubungkan produksi susu harian langsung ke angka yield investasi.</p>
+        <span class="novel-tag">Tidak ada di kompetitor</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #2 — Eksklusif Piaraa</p>
+        <h3>🕌 Syariah Transparency Layer</h3>
+        <p>Halaman khusus menampilkan: akad yang digunakan (Mudharabah/Musyarakah), DPS yang mengawasi, perhitungan nisbah bagi hasil, dan jadwal distribusi. Semua kompetitor mengabaikan aspek ini.</p>
+        <span class="novel-tag">Tidak ada di kompetitor</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #3 — Eksklusif Piaraa</p>
+        <h3>📊 ROI Calculator Interaktif</h3>
+        <p>Calon investor bisa simulasikan: "Saya investasi 3 ekor sapi selama 12 bulan, dengan produksi rata-rata 16L/hari → estimasi bagi hasil Rp X/bulan." Menggunakan data produksi aktual farm, bukan angka marketing saja.</p>
+        <span class="novel-tag">Tidak ada di kompetitor</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #4 — Pengembangan Baru</p>
+        <h3>🐄 Cow Identity Card</h3>
+        <p>Setiap investor mendapatkan "kartu identitas digital" sapinya: nama, usia, genealogi (asal bibit FH), foto, histori kesehatan, histori produksi, dan sertifikat kepemilikan digital. Personal dan emosional.</p>
+        <span class="novel-tag">Inovasi Piaraa</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #5 — Pengembangan Baru</p>
+        <h3>🌱 Sustainability Impact Score</h3>
+        <p>Setiap investor mendapat laporan dampak: berapa liter susu segar lokal yang dihasilkan vs impor yang digantikan, berapa biogas dari kotoran sapi yang dihasilkan, dan carbon footprint peternakan. Relevan dengan tren ESG 2026.</p>
+        <span class="novel-tag">Inovasi Piaraa</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #6 — Pengembangan Baru</p>
+        <h3>👨‍🌾 Farmer Story Connect</h3>
+        <p>Setiap investor terhubung dengan profil peternak mitra di Sleman: video singkat, cerita keluarga, progres ekonomi. Membangun koneksi human antara investor kota dengan peternak desa — aspek yang sama sekali tidak ada di platform manapun.</p>
+        <span class="novel-tag">Inovasi Piaraa</span>
+      </div>
+      <div class="usp-card">
+        <p class="usp-tag">USP #7 — Pengembangan Baru</p>
+        <h3>🎓 Piaraa Academy</h3>
+        <p>Hub edukasi digital tentang sapi perah FH: nutrisi, siklus laktasi, breeding, tren harga susu nasional. Konten bilingual (ID/EN). Memberdayakan peternak kecil dan mengedukasi investor awam — membangun ekosistem, bukan sekadar transaksi.</p>
+        <span class="novel-tag">Inovasi Piaraa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ FRAMEWORK & TECH -->
+<section id="framework" class="bg-cream">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 06 — Rekomendasi Framework & Tech Stack</p>
+    <h2 class="section-title">Arsitektur Teknologi Baru (100% Self-Hosted)</h2>
+    <p class="section-intro">Meninggalkan Wix sepenuhnya demi kedaulatan data. Seluruh data investor, KYC, transaksi, dan operasional peternakan dikelola di server VPS milik PT Pahlawan Pangan Indonesia. Tidak ada pihak ketiga (kecuali payment gateway).</p>
+
+    <div class="info-box">
+      <p><strong>Mengapa Self-Hosted?</strong> Keamanan data adalah prioritas platform syariah. Layanan cloud/BaaS seperti Supabase atau Sanity.io berarti data sensitif berada di server pihak ketiga. Dengan setup mandiri, kita menghemat ~Rp 2M+/bulan sekaligus menjamin privasi investor secara absolut (teregulasi penuh di server Indonesia).</p>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card">
+        <p class="layer">Frontend Framework</p>
+        <h4>Next.js 15 (App Router)</h4>
+        <p>SSR + SSG untuk SEO maksimal. React Server Components. Streaming. Hosting di VPS sendiri menggunakan Coolify atau PM2 + Nginx.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Styling</p>
+        <h4>Tailwind CSS + shadcn/ui</h4>
+        <p>Utility-first CSS. Konsistensi design system. shadcn/ui untuk komponen dashboard (tabel, chart, card). Kustomisasi penuh tanpa overhead CSS.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Backend / API</p>
+        <h4>Node.js + Fastify / NestJS</h4>
+        <p>REST + WebSocket API. NestJS untuk arsitektur enterprise yang terstruktur. Mendukung real-time update dashboard via WebSocket/SSE.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Database & File Storage</p>
+        <h4>PostgreSQL + MinIO</h4>
+        <p>Relational DB untuk data sapi dan KYC. MinIO untuk penyimpanan foto/akad digital. Keduanya di-host secara mandiri, data tidak keluar dari server PT PPI.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Real-Time</p>
+        <h4>Socket.io (Self-Hosted)</h4>
+        <p>WebSocket untuk update dashboard investor real-time. Sepenuhnya mandiri, bebas biaya langganan, menggantikan Supabase Realtime atau Pusher.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Autentikasi</p>
+        <h4>NextAuth.js + PostgreSQL</h4>
+        <p>Login investor via email/password + session management aman tanpa mengirim data autentikasi ke penyedia pihak ketiga.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Data Visualisasi</p>
+        <h4>Recharts + D3.js</h4>
+        <p>Grafik produksi susu time-series. Chart kesehatan hewan. ROI calculator interaktif. Sustainability impact chart. Semua responsive mobile-first.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">CMS (Konten & Akademi)</p>
+        <h4>Panel Admin Custom (Next.js)</h4>
+        <p>Membangun CMS mandiri dengan rich-text editor tanpa mengandalkan layanan pihak ketiga seperti Sanity.io. 100% kontrol penuh atas konten.</p>
+      </div>
+      <div class="stack-card">
+        <p class="layer">Payment / Transaksi</p>
+        <h4>Midtrans / Xendit</h4>
+        <p>Payment gateway lokal Indonesia. Mendukung transfer bank, QRIS, kartu kredit. Untuk transaksi investasi & bagi hasil. Compliance OJK lebih mudah.</p>
+      </div>
+    </div>
+    <div class="kpi-strip" style="margin-top:2.5rem">
+      <div class="kpi-item">
+        <div class="kpi-num">100%</div>
+        <div class="kpi-label">Kedaulatan<br>Data Pribadi</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">ID</div>
+        <div class="kpi-label">Server Lokasi<br>Indonesia</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">&lt;1.5s</div>
+        <div class="kpi-label">Target LCP<br>(Web Vitals)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">Bilingual</div>
+        <div class="kpi-label">ID + EN<br>i18n Ready</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">~Rp 500K</div>
+        <div class="kpi-label">Biaya Server<br>Bulanan (Hemat)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ UX ARCHITECTURE -->
+<section id="ux">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 07 — Arsitektur UX & Halaman</p>
+    <h2 class="section-title">Sitemap & User Journeys</h2>
+    <p class="section-intro">Berikut perencanaan arsitektur informasi lengkap untuk website baru Piaraa.id, dengan 3 user persona utama: (A) Calon Investor, (B) Investor Aktif, (C) Peternak Mitra.</p>
+
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">A</div>
+        <h3>Halaman Publik (Marketing)</h3>
+        <ul>
+          <li>/ — Landing Page Hero + Value Prop</li>
+          <li>/tentang-kami — Profil PT PPI + Tim + Syariah</li>
+          <li>/cara-kerja — Step-by-step investasi</li>
+          <li>/kalkulator-roi — ROI Calculator interaktif</li>
+          <li>/portofolio — Showcase farm + sapi FH</li>
+          <li>/akademi — Piaraa Academy (blog edukasi)</li>
+          <li>/keberlanjutan — Sustainability impact</li>
+          <li>/faq — Pertanyaan umum</li>
+          <li>/hubungi-kami — Kontak + WhatsApp CTA</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">B</div>
+        <h3>Portal Investor (Login Required)</h3>
+        <ul>
+          <li>/dashboard — Overview portofolio sapi</li>
+          <li>/sapi-saya — Daftar sapi + Cow ID Card</li>
+          <li>/sapi-saya/[id] — Detail sapi: produksi, kesehatan</li>
+          <li>/laporan — Laporan bagi hasil bulanan</li>
+          <li>/transaksi — Riwayat investasi + pembayaran</li>
+          <li>/impact — Sustainability Impact Score</li>
+          <li>/peternak — Profil peternak mitra</li>
+          <li>/notifikasi — Alert kesehatan sapi</li>
+          <li>/profil — Pengaturan akun</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">C</div>
+        <h3>Panel Admin / Peternak</h3>
+        <ul>
+          <li>/admin — Dashboard operasional</li>
+          <li>/admin/sapi — Manajemen data sapi</li>
+          <li>/admin/produksi — Input harian produksi susu</li>
+          <li>/admin/kesehatan — Catatan veteriner</li>
+          <li>/admin/pakan — Manajemen pakan (FeedComp)</li>
+          <li>/admin/investor — Daftar investor & laporan</li>
+          <li>/admin/bagi-hasil — Kalkulasi & distribusi</li>
+          <li>/admin/konten — CMS Piaraa Academy</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:var(--forest);margin-top:3rem;margin-bottom:1.5rem">Investor Journey Map (New User → Active Investor)</h3>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-content">
+          <h4>Discovery (SEO / Social / WhatsApp)</h4>
+          <p>Calon investor menemukan Piaraa via pencarian Google "investasi sapi perah syariah" atau rekomendasi teman. Landing page dengan hero yang jelas: "Investasi sapi perah Friesian Holstein berbasis syariah — pantau produksi susu sapi Anda secara real-time."</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-content">
+          <h4>Eksplorasi — ROI Calculator + Cara Kerja</h4>
+          <p>Pengguna menggunakan ROI Calculator: input jumlah sapi dan durasi → melihat estimasi produksi susu harian dan proyeksi bagi hasil. Lalu membaca halaman Cara Kerja 4-langkah yang sederhana.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-content">
+          <h4>Trust Building — Portofolio + Syariah + Akademi</h4>
+          <p>Pengguna melihat halaman Portofolio (foto peternakan, data sapi aktual), halaman Syariah (akad mudharabah, DPS), dan membaca 1–2 artikel di Piaraa Academy. Trust indicator muncul: jumlah investor aktif, total produksi susu, tahun beroperasi.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-content">
+          <h4>Registrasi & Verifikasi KYC</h4>
+          <p>Formulir registrasi sederhana (email + password + nomor WA). Verifikasi email. KYC basic (upload KTP). Seluruh proses mobile-friendly dan selesai dalam &lt;5 menit.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">05</div>
+        <div class="flow-content">
+          <h4>First Investment — Pilih Sapi + Sign Akad Digital</h4>
+          <p>Investor memilih paket (1 ekor / 3 ekor / 5 ekor sapi FH). Tanda tangan akad mudharabah digital. Pembayaran via Midtrans (transfer bank / QRIS). Notifikasi konfirmasi via email + WhatsApp.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">06</div>
+        <div class="flow-content">
+          <h4>Onboarding Dashboard — Cow ID Card + Tutorial</h4>
+          <p>Investor masuk dashboard pertama kali → melihat "Cow ID Card" sapi mereka dengan nama, foto, dan data awal. Tooltip tutorial menjelaskan setiap panel. Notifikasi push pertama: "FH-0312 hari ini menghasilkan 17,2 liter susu 🥛"</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">07</div>
+        <div class="flow-content">
+          <h4>Ongoing Engagement — Laporan + Bagi Hasil</h4>
+          <p>Setiap bulan: laporan bagi hasil otomatis dikirim via email + tersedia di dashboard. Setiap kuartal: Sustainability Impact Score diperbarui. Alert real-time jika ada perubahan kesehatan sapi. Konten baru di Piaraa Academy mendorong re-engagement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ PROTOTYPE -->
+<section id="prototype">
+  <hr class="divider">
+  <div class="proto-bg">
+    <div style="max-width:1100px;margin:0 auto;padding:0 2rem">
+      <p class="section-label" style="color:rgba(255,255,255,0.5)">Bagian 08 — Website Prototype</p>
+      <h2 class="section-title" style="color:white;margin-bottom:0.5rem">Visual Prototype: Piaraa.id Baru</h2>
+      <p class="section-intro" style="color:rgba(255,255,255,0.55);margin-bottom:2.5rem">Berikut adalah preview visual website baru, menggunakan design system yang didefinisikan: Playfair Display + DM Sans, palet forest green + gold, layout modern.</p>
+    </div>
+
+    <div class="proto-browser">
+      <!-- Browser chrome -->
+      <div class="browser-bar">
+        <div class="browser-dots">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <div class="browser-url">piaraa.id</div>
+      </div>
+
+      <!-- WEBSITE CONTENT -->
+
+      <!-- Nav -->
+      <div class="site-nav">
+        <div class="site-logo">Piaraa<span>.</span>id</div>
+        <div class="site-nav-links">
+          <a href="#">Cara Kerja</a>
+          <a href="#">Portofolio</a>
+          <a href="#">Kalkulator ROI</a>
+          <a href="#">Akademi</a>
+          <a href="#">Syariah</a>
+        </div>
+        <div style="display:flex;gap:0.75rem;align-items:center">
+          <a href="#" style="color:rgba(255,255,255,0.7);font-size:0.78rem;text-decoration:none">Masuk</a>
+          <button class="site-cta-btn">Mulai Investasi</button>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="site-hero">
+        <div class="hero-left">
+          <p class="hero-eyebrow">Platform Sapi Perah Syariah #1 Indonesia</p>
+          <h1>Investasi Sapi Perah<br>Pantau <em>Produksi Susu</em><br>Setiap Hari</h1>
+          <p>Platform manajemen dan investasi sapi perah Friesian Holstein berbasis syariah. Lihat berapa liter susu yang dihasilkan sapi Anda hari ini — secara real-time.</p>
+          <div class="hero-btns">
+            <button class="btn-primary">Mulai Investasi Sekarang</button>
+            <button class="btn-ghost">▷ Lihat Cara Kerja</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="dash-preview">
+            <p class="dash-preview-title">Dashboard Investor — Produksi Hari Ini</p>
+            <div class="dash-row">
+              <div class="dash-stat">
+                <div class="dash-stat-val">54,2L</div>
+                <div class="dash-stat-lbl">Susu Hari Ini</div>
+              </div>
+              <div class="dash-divider"></div>
+              <div class="dash-stat">
+                <div class="dash-stat-val">3</div>
+                <div class="dash-stat-lbl">Sapi FH</div>
+              </div>
+              <div class="dash-divider"></div>
+              <div class="dash-stat">
+                <div class="dash-stat-val">18,4L</div>
+                <div class="dash-stat-lbl">Rata-rata/Ekor</div>
+              </div>
+              <div class="dash-divider"></div>
+              <div class="mini-chart">
+                <div class="bar" style="height:60%;width:8px"></div>
+                <div class="bar" style="height:75%;width:8px"></div>
+                <div class="bar" style="height:65%;width:8px"></div>
+                <div class="bar" style="height:85%;width:8px"></div>
+                <div class="bar" style="height:80%;width:8px"></div>
+                <div class="bar" style="height:100%;width:8px;opacity:0.9"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-preview">
+            <p class="dash-preview-title">Sapi FH-0312 "Melati" — Kesehatan</p>
+            <div style="display:flex;align-items:center;gap:1rem">
+              <div style="font-size:2rem">🐄</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem">
+                  <span style="font-size:0.7rem;color:rgba(255,255,255,0.5)">Health Score</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.8rem;color:#4ADE80;font-weight:600">94/100</span>
+                </div>
+                <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px">
+                  <div style="width:94%;height:100%;background:linear-gradient(90deg,#4ADE80,#22C55E);border-radius:3px"></div>
+                </div>
+                <div style="margin-top:0.4rem;font-size:0.65rem;color:rgba(255,255,255,0.4)">Laktasi hari ke-87 · Produksi optimal</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-preview">
+            <p class="dash-preview-title">Bagi Hasil Bulan Ini (Mudharabah)</p>
+            <div class="dash-row">
+              <div class="dash-stat">
+                <div class="dash-stat-val" style="font-size:1.1rem">Rp 847K</div>
+                <div class="dash-stat-lbl">Estimasi<br>Bagi Hasil</div>
+              </div>
+              <div class="dash-divider"></div>
+              <div class="dash-stat">
+                <div class="dash-stat-val" style="font-size:1.1rem">62%</div>
+                <div class="dash-stat-lbl">Nisbah<br>Investor</div>
+              </div>
+              <div class="dash-divider"></div>
+              <div class="dash-stat">
+                <div class="dash-stat-val" style="font-size:1.1rem;color:#4ADE80">↑7%</div>
+                <div class="dash-stat-lbl">vs Bulan<br>Lalu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="trust-strip">
+        <div class="trust-item"><span class="trust-icon">✓</span> Berbasis Syariah (Mudharabah)</div>
+        <div class="trust-item"><span class="trust-icon">🔐</span> Akad Digital Tersertifikasi</div>
+        <div class="trust-item"><span class="trust-icon">📍</span> Farm Sleman, Yogyakarta</div>
+        <div class="trust-item"><span class="trust-icon">🐄</span> Friesian Holstein Murni</div>
+        <div class="trust-item"><span class="trust-icon">📊</span> Laporan Real-Time</div>
+        <div class="trust-item"><span class="trust-icon">🛡️</span> Asuransi Ternak</div>
+      </div>
+
+      <!-- Value Props -->
+      <div class="value-grid">
+        <div class="val-card">
+          <span class="val-icon">🥛</span>
+          <h3>Pantau Susu Sapi Anda Setiap Hari</h3>
+          <p>Dashboard real-time menampilkan produksi susu per sapi, health score, dan proyeksi bagi hasil. Pertama di Indonesia untuk investasi sapi perah.</p>
+        </div>
+        <div class="val-card">
+          <span class="val-icon">🕌</span>
+          <h3>100% Transparan Secara Syariah</h3>
+          <p>Akad mudharabah digital, nisbah bagi hasil jelas, Dewan Pengawas Syariah aktif. Investasi halal dengan kalkulasi yang jujur dan terverifikasi.</p>
+        </div>
+        <div class="val-card">
+          <span class="val-icon">🌱</span>
+          <h3>Dampak Nyata untuk Peternak Lokal</h3>
+          <p>Setiap investasi Anda memberdayakan peternak sapi perah di Sleman. Lihat profil peternak mitra dan cerita dampak nyata dari kolaborasi ini.</p>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="hiw-section">
+        <p class="hiw-label">Cara Kerja</p>
+        <h2 class="hiw-title">Mulai dalam 4 Langkah Mudah</h2>
+        <div class="hiw-steps">
+          <div class="hiw-step">
+            <div class="hiw-num">01</div>
+            <h4>Daftar & KYC</h4>
+            <p>Buat akun, verifikasi identitas (KTP), dan tanda tangani akad mudharabah digital.</p>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-num">02</div>
+            <h4>Pilih Paket Sapi</h4>
+            <p>Pilih 1, 3, atau 5 ekor sapi FH. Gunakan Kalkulator ROI untuk estimasi bagi hasil.</p>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-num">03</div>
+            <h4>Pantau Real-Time</h4>
+            <p>Dashboard menampilkan produksi susu harian, kesehatan, dan akumulasi bagi hasil.</p>
+          </div>
+          <div class="hiw-step">
+            <div class="hiw-num">04</div>
+            <h4>Terima Bagi Hasil</h4>
+            <p>Bagi hasil dikirim otomatis setiap bulan ke rekening Anda. Laporan transparan tersedia.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Dashboard Preview -->
+      <div class="live-dash">
+        <p class="live-dash-label">Dashboard Investor</p>
+        <h2 class="live-dash-title">Lihat Produksi Sapi Anda, Sekarang</h2>
+        <p class="live-dash-sub">Setiap angka diperbarui langsung dari sistem pemerahan di farm Sleman.</p>
+
+        <div class="dashboard-ui">
+          <div class="dash-header">
+            <span class="dash-header-title">Portofolio Investor: Ahmad Rizki — Sapi FH (3 ekor)</span>
+            <span class="live-dot">LIVE DATA</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-metric">
+              <div class="dash-metric-val">54,2L</div>
+              <div class="dash-metric-lbl">Produksi Hari Ini</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-val up">1.614L</div>
+              <div class="dash-metric-lbl">Total Bulan Ini</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-val gold">94</div>
+              <div class="dash-metric-lbl">Avg Health Score</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-val up">Rp 847K</div>
+              <div class="dash-metric-lbl">Est. Bagi Hasil</div>
+            </div>
+          </div>
+          <div class="dash-chart-row">
+            <div class="dash-chart-box">
+              <h5>Produksi Susu 7 Hari Terakhir (Liter)</h5>
+              <div class="bar-chart">
+                <div class="b" style="height:68%"></div>
+                <div class="b" style="height:75%"></div>
+                <div class="b" style="height:71%"></div>
+                <div class="b" style="height:82%"></div>
+                <div class="b" style="height:78%"></div>
+                <div class="b" style="height:90%"></div>
+                <div class="b" style="height:100%;opacity:0.95"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:0.4rem">
+                <span style="font-size:0.62rem;color:var(--slate)">Senin</span>
+                <span style="font-size:0.62rem;color:var(--slate)">Selasa</span>
+                <span style="font-size:0.62rem;color:var(--slate)">Rabu</span>
+                <span style="font-size:0.62rem;color:var(--slate)">Kamis</span>
+                <span style="font-size:0.62rem;color:var(--slate)">Jumat</span>
+                <span style="font-size:0.62rem;color:var(--slate)">Sabtu</span>
+                <span style="font-size:0.62rem;color:var(--slate);font-weight:600">Hari ini</span>
+              </div>
+            </div>
+            <div class="dash-chart-box">
+              <h5>Status Kesehatan Sapi</h5>
+              <ul class="health-list">
+                <li class="health-item">
+                  <span class="health-dot" style="background:#22C55E"></span>
+                  FH-0312 "Melati" — Sehat (94)
+                </li>
+                <li class="health-item">
+                  <span class="health-dot" style="background:#22C55E"></span>
+                  FH-0318 "Bunga" — Sehat (91)
+                </li>
+                <li class="health-item">
+                  <span class="health-dot" style="background:#F59E0B"></span>
+                  FH-0325 "Dewi" — Monitor (76)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Syariah Strip -->
+      <div class="syariah-strip">
+        <span class="syariah-icon">🕌</span>
+        <div class="syariah-text">
+          <h4>Investasi Halal — Akad Mudharabah Terverifikasi</h4>
+          <p>Nisbah bagi hasil: 62% Investor / 38% Pengelola · Akad digital tersertifikasi · Pengawasan Dewan Pengawas Syariah · Tidak ada unsur riba, gharar, atau maysir</p>
+        </div>
+        <button style="background:var(--forest);color:white;border:none;padding:0.6rem 1.25rem;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;white-space:nowrap;margin-left:auto">Pelajari Lebih Lanjut →</button>
+      </div>
+
+    </div><!-- end proto-browser -->
+
+    <p style="text-align:center;margin-top:1.5rem;font-size:0.75rem;color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace">Prototype visual — Piaraa.id Redesign · Next.js + Tailwind CSS · Design System: Forest Green + Gold + Playfair Display</p>
+  </div>
+</section>
+
+<!-- ⑨ ROADMAP -->
+<section id="roadmap">
+  <hr class="divider">
+  <div class="section">
+    <p class="section-label">Bagian 09 — Implementation Roadmap</p>
+    <h2 class="section-title">Rencana Implementasi Bertahap</h2>
+    <p class="section-intro">Roadmap dibagi menjadi 4 fase dengan total estimasi 9–12 bulan. Setiap fase memberikan nilai yang sudah dapat digunakan, sehingga tidak perlu menunggu selesai semua baru live.</p>
+
+    <div class="roadmap-grid">
+      <div class="rm-card" style="border-top:3px solid #EF4444">
+        <p class="rm-phase">Fase 1 — Foundation</p>
+        <h4>Infrastruktur & Marketing Site</h4>
+        <p class="rm-duration">Estimasi: 8–10 Minggu</p>
+        <ul>
+          <li>Setup VPS (Biznet/IDCloudHost) + Nginx + PM2</li>
+          <li>Setup PostgreSQL + backup otomatis harian</li>
+          <li>Migrasi dari Wix ke Next.js (self-hosted)</li>
+          <li>Halaman: Home, Cara Kerja, Tentang, Syariah, FAQ</li>
+          <li>ROI Calculator statis</li>
+          <li>Umami Analytics (Analytics privasi tinggi)</li>
+        </ul>
+      </div>
+      <div class="rm-card" style="border-top:3px solid #F59E0B">
+        <p class="rm-phase">Fase 2 — Dashboard Alpha</p>
+        <h4>Portal Investor (Beta)</h4>
+        <p class="rm-duration">Estimasi: 8–10 Minggu</p>
+        <ul>
+          <li>Sistem autentikasi investor (NextAuth.js)</li>
+          <li>Setup MinIO untuk file storage (foto sapi, dokumen)</li>
+          <li>Dashboard produksi susu (input manual)</li>
+          <li>Cow ID Card per investor</li>
+          <li>Laporan bagi hasil PDF otomatis</li>
+          <li>Akad digital (e-signature)</li>
+          <li>Notifikasi email bulanan</li>
+        </ul>
+      </div>
+      <div class="rm-card" style="border-top:3px solid #3B82F6">
+        <p class="rm-phase">Fase 3 — Real-Time</p>
+        <h4>Dashboard Real-Time + App</h4>
+        <p class="rm-duration">Estimasi: 10–12 Minggu</p>
+        <ul>
+          <li>Integrasi sistem pemerahan / IoT</li>
+          <li>Socket.io real-time dashboard (self-hosted)</li>
+          <li>Health Score AI per sapi</li>
+          <li>Notifikasi push (web + mobile)</li>
+          <li>Mobile app (React Native / PWA)</li>
+          <li>Sustainability Impact Score</li>
+          <li>Asuransi ternak terintegrasi</li>
+        </ul>
+      </div>
+      <div class="rm-card" style="border-top:3px solid #22C55E">
+        <p class="rm-phase">Fase 4 — Ekosistem</p>
+        <h4>Piaraa Academy + Skalabilitas</h4>
+        <p class="rm-duration">Estimasi: 8–10 Minggu</p>
+        <ul>
+          <li>CMS Custom (Panel Admin) untuk Piaraa Academy</li>
+          <li>Farmer Story Connect (profil peternak)</li>
+          <li>ROI Calculator dinamis (data aktual)</li>
+          <li>Multi-farm support</li>
+          <li>API publik untuk mitra</li>
+          <li>Security audit & penetration testing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kpi-strip" style="margin-top:2.5rem">
+      <div class="kpi-item">
+        <div class="kpi-num">Fase 1</div>
+        <div class="kpi-label">Marketing Site<br>Go-Live: 10 Minggu</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">Fase 2</div>
+        <div class="kpi-label">Investor Portal<br>Beta: 20 Minggu</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">Fase 3</div>
+        <div class="kpi-label">Real-Time App<br>Launch: 28 Minggu</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">Fase 4</div>
+        <div class="kpi-label">Ekosistem Penuh<br>~12 Bulan</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:2rem">
+      <p><strong>Prioritas Segera (Quick Wins dalam 2 Minggu Pertama):</strong> (1) Perbaiki semua broken social media links yang mengarah ke Wix default — ini merusak kepercayaan secara instan. (2) Ubah konten ke Bahasa Indonesia. (3) Ganti CTA button "Try Our Application" dengan nomor WhatsApp langsung. (4) Tambahkan minimal 3 trust indicator di homepage: jumlah sapi aktif, jumlah investor, total produksi susu. Keempat hal ini bisa dilakukan sambil membangun website baru — tanpa perlu menunggu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <p><strong>Piaraa.id — Master Redesign Document</strong></p>
+  <p>Disiapkan berdasarkan data terverifikasi dari: piaraa.id (fetch langsung Mei 2026) · greenfieldsdairy.com · goopo.id · nusaqu.id · cowin.id · bisnis.com · afimilk.com · vas.com · lely.com · delaval.com · gea.com · gitnux.org (Dairy Herd Mgmt Software 2026)</p>
+  <p style="margin-top:0.5rem">Semua data kompetitor dapat diverifikasi dari sumber yang tertera. Tidak ada data yang diasumsikan atau dibuat tanpa sumber. Dokumen ini dibuat pada 19 Mei 2026.</p>
+</div>
+
+</body>
+</html>
