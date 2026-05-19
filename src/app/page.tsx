@@ -26,7 +26,7 @@ export default function Home() {
             <Button size="lg" className="bg-gold hover:bg-gold-light text-forest font-bold rounded-full px-8 h-14 text-base">
               Mulai Investasi Sekarang
             </Button>
-            <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/10 text-white rounded-full px-8 h-14 text-base">
+            <Button size="lg" variant="outline" className="bg-transparent border-white/20 hover:bg-white/10 text-white rounded-full px-8 h-14 text-base">
               ▷ Lihat Cara Kerja
             </Button>
           </div>
