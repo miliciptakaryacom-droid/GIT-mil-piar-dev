@@ -11,16 +11,16 @@ export function Navbar() {
 
       {/* Navigation Links */}
       <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-sm md:text-base text-white/80 font-medium mb-4 md:mb-0">
-        <Link href="/cara-kerja" className="hover:text-white transition-colors">
+        <Link href="#" className="hover:text-white transition-colors">
           Cara Kerja
         </Link>
-        <Link href="/portofolio" className="hover:text-white transition-colors">
-          Portofolio
+        <Link href="/katalog" className="hover:text-white transition-colors">
+          Katalog Sapi
         </Link>
-        <Link href="/kalkulator-roi" className="hover:text-white transition-colors">
+        <Link href="#" className="hover:text-white transition-colors">
           Kalkulator ROI
         </Link>
-        <Link href="/akademi" className="hover:text-white transition-colors">
+        <Link href="#" className="hover:text-white transition-colors">
           Akademi
         </Link>
         <Link href="/syariah" className="hover:text-white transition-colors">
